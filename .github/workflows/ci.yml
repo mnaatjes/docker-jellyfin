@@ -34,6 +34,7 @@ jobs:
               document-start: disable
 
       - name: "Lint Dockerfile (hadolint)"
+        if: hashFiles('Dockerfile') != ''
         uses: "hadolint/hadolint-action@v3.1.0"
         with:
           dockerfile: "Dockerfile"

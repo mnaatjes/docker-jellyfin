@@ -10,6 +10,9 @@ services:
     container_name: jellyfin
     restart: unless-stopped
     user: "${JELLYFIN_UID:-1000}:${JELLYFIN_GID:-1000}"
+    group_add:
+      - "${JELLYFIN_VIDEO_GID:-44}"
+      - "${JELLYFIN_RENDER_GID:-992}"
     network_mode: "host"
     environment:
       - JELLYFIN_PublishedServerUrl=${JELLYFIN_PUBLISHED_URL:-http://192.168.1.51:8096}
